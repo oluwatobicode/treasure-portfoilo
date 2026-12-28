@@ -3,12 +3,13 @@ import { PageTitle } from "@/components/ui/PageTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { ToolList } from "@/components/ui/ToolList";
 import { toolGroups } from "@/data/tools";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/tools",
   title: "Tools",
   description: "What I design and build with, on web and mobile.",
-  alternates: { canonical: "/tools" },
-};
+});
 
 export default function ToolsPage() {
   return (

@@ -3,12 +3,14 @@ import { Icon } from "@/components/ui/Icon";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/resume",
   title: "Résumé",
-  description: "My résumé, one click away.",
-  alternates: { canonical: "/resume" },
-};
+  description:
+    "The short version of Treasure Odetokun's work as a full-stack engineer, one click away.",
+});
 
 export default function ResumePage() {
   return (

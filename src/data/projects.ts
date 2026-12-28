@@ -66,7 +66,10 @@ export const projects: Project[] = [
     imageAlt: "Lamb, the mascot of the Lamba app, reading a book",
     code: [
       { name: "App code", href: "https://github.com/oluwatobicode/devotional-mobile-app" },
-      { name: "Backend code", href: "https://github.com/oluwatobicode/devotional-mobile-app-backend" },
+      {
+        name: "Backend code",
+        href: "https://github.com/oluwatobicode/devotional-mobile-app-backend",
+      },
     ],
     problem:
       "It's easy to start a Bible or prayer habit and hard to keep it going, especially alone.",

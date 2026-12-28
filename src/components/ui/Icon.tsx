@@ -72,7 +72,13 @@ interface Props {
 }
 
 export function Icon({ name, size = 19, className }: Props) {
-  const shared = { width: size, height: size, viewBox: "0 0 24 24", className, "aria-hidden": true };
+  const shared = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    className,
+    "aria-hidden": true,
+  };
 
   if (name in brands) {
     return (

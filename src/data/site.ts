@@ -1,12 +1,16 @@
-// Change the address here, or set NEXT_PUBLIC_SITE_URL, when the new domain is ready
+// Vercel fills in its own address, and it follows your domain once you add one
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+// Set NEXT_PUBLIC_SITE_URL only if you host the site somewhere else
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://oluwatobi-portfoilo.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
 
 export const site = {
   name: "Treasure Odetokun",
   title: "Treasure Odetokun, Full-Stack Engineer",
   description:
-    "Full-stack engineer who loves solving problems. I design and build web platforms, developer tools and mobile apps.",
+    "Treasure Odetokun is a full-stack engineer who designs and builds web platforms, developer tools and mobile apps.",
   email: "odetokuntreasure6@gmail.com",
   timeZone: "Africa/Lagos",
   githubUsername: "oluwatobicode",

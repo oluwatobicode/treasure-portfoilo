@@ -3,10 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { ToolList } from "@/components/ui/ToolList";
 import { ProjectSection } from "@/components/work/ProjectSection";
 import { getNextProject, getProject, projects } from "@/data/projects";
+import { site, SITE_URL } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
 // Every project is built ahead of time, so no loading state is needed
 export const instant = false;
@@ -17,11 +20,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMeta({
+    path: `/work/${slug}`,
     title: project.name,
-    description: project.tagline,
-    alternates: { canonical: `/work/${slug}` },
-  };
+    description: `${project.tagline} ${project.solution}`,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -32,6 +35,17 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.name,
+          description: project.tagline,
+          url: `${SITE_URL}/work/${slug}`,
+          image: `${SITE_URL}${project.image}`,
+          author: { "@type": "Person", name: site.name, url: SITE_URL },
+        }}
+      />
       <Reveal>
         <Link
           href="/work"

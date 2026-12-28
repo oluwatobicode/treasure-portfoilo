@@ -4,13 +4,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { GitHubActivity } from "@/components/work/GitHubActivity";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { projects } from "@/data/projects";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/work",
   title: "Work",
   description:
     "Web platforms, developer tools and a mobile app that I designed, built and shipped.",
-  alternates: { canonical: "/work" },
-};
+});
 
 export default function WorkPage() {
   return (

@@ -22,8 +22,9 @@ src/
     work/       project cards, project sections, GitHub activity
     ui/         icons, page title, tool logos
   data/         all the text you will want to change
-  lib/          GitHub, Spotify and intro helpers
+  lib/          GitHub, Spotify, SEO and share image helpers
   fonts/        handwriting and greeting fonts
+  assets/og/    pictures used inside the share images
   types/        shared types
 public/images/  photo and project pictures
 scripts/        connects your Spotify account
@@ -34,6 +35,12 @@ scripts/        connects your Spotify account
 - Projects: `src/data/projects.ts`
 - Tools: `src/data/tools.ts`
 - Links, email, résumé: `src/data/site.ts`
+
+## Add a project
+
+1. Add it to `src/data/projects.ts`.
+2. Put its picture in `public/images/projects` as `.webp`.
+3. Put a `.jpg` copy named after its slug in `src/assets/og`, for the share image.
 
 ## Now playing
 
