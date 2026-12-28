@@ -1,3 +1,5 @@
+import { visibleReviews } from "./reviews";
+
 // Vercel fills in its own address, and it follows your domain once you add one
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
@@ -29,9 +31,13 @@ export const socials = [
   { name: "Email", icon: "mail", href: `mailto:${site.email}` },
 ] as const;
 
+const reviewsLink = { name: "Reviews", icon: "reviews", href: "/reviews" } as const;
+
 export const navLinks = [
   { name: "Home", icon: "home", href: "/" },
   { name: "Work", icon: "work", href: "/work" },
   { name: "Tools", icon: "tools", href: "/tools" },
   { name: "Résumé", icon: "resume", href: "/resume" },
+  // Leaves the menu when the Reviews page is hidden
+  ...(visibleReviews.length > 0 ? [reviewsLink] : []),
 ] as const;

@@ -5,6 +5,8 @@ export interface Project {
   name: string;
   tagline: string;
   role: string;
+  // Shows a "Client project" badge on the card
+  client?: boolean;
   image: string;
   imageAlt: string;
   // Leave out while a project is still in development
@@ -24,6 +26,7 @@ export const projects: Project[] = [
     name: "Tendero",
     tagline: "Guided proposals and pitch decks for Nigerian businesses.",
     role: "Full-stack, client project",
+    client: true,
     image: "/images/projects/tendero.webp",
     imageAlt: "Tendero home page",
     link: "https://tendero.ng",
@@ -36,13 +39,24 @@ export const projects: Project[] = [
       "AI only suggests. Your own words never change until you accept.",
       "Exports and emails run in the background, and plans are paid in Naira through Paystack.",
     ],
-    tools: [t.react, t.typescript, t.nest, t.postgres, t.prisma, t.redis, t.cloudflare, t.railway],
+    tools: [
+      t.react,
+      t.typescript,
+      t.vite,
+      t.nest,
+      t.postgres,
+      t.prisma,
+      t.redis,
+      t.cloudflare,
+      t.railway,
+    ],
   },
   {
     slug: "atlinix",
     name: "Atlinix",
     tagline: "Three connected apps for running a logistics business.",
     role: "Frontend lead, client project",
+    client: true,
     image: "/images/projects/atlinix.webp",
     imageAlt: "Atlinix home page",
     link: "https://www.atlinix.com",
@@ -106,6 +120,7 @@ export const projects: Project[] = [
       t.react,
       t.typescript,
       t.tailwind,
+      t.vite,
       t.nest,
       t.node,
       t.postgres,
@@ -133,13 +148,14 @@ export const projects: Project[] = [
       "Five lines of code either side of the crash, with no source maps needed.",
       "Web vitals, latency tracking, and email and webhook alerts.",
     ],
-    tools: [t.react, t.typescript, t.node, t.express, t.postgres, t.prisma, t.redis],
+    tools: [t.react, t.typescript, t.vite, t.node, t.express, t.postgres, t.prisma, t.redis],
   },
   {
     slug: "saint-valor",
     name: "Saint Valor",
     tagline: "A jewelry store that never oversells its stock.",
     role: "Full-stack, client project",
+    client: true,
     image: "/images/projects/saint-valor.webp",
     imageAlt: "Saint Valor product page",
     link: "https://saintvalor.com",

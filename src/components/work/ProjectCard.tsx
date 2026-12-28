@@ -11,7 +11,7 @@ interface Props {
 export function ProjectCard({ project, priority = false }: Props) {
   return (
     <article className="group relative">
-      <div className="overflow-hidden rounded-2xl border border-rule bg-surface">
+      <div className="relative overflow-hidden rounded-2xl border border-rule bg-surface">
         <Image
           src={project.image}
           alt=""
@@ -21,6 +21,11 @@ export function ProjectCard({ project, priority = false }: Props) {
           priority={priority}
           className="aspect-16/10 w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
+        {project.client && (
+          <span className="absolute top-3 left-3 rounded-full border border-rule bg-page/90 px-2.5 py-1 text-[0.8125rem] leading-none font-medium backdrop-blur-sm">
+            Client project
+          </span>
+        )}
       </div>
       <div className="mt-4 flex h-6 items-center justify-between gap-3">
         <h2 className="text-lg font-medium transition-colors group-hover:text-rust">

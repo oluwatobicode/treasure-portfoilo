@@ -20,6 +20,7 @@ src/
     layout/     logo, menu, now playing, theme button, socials, footer
     home/       photo, name, text and the intro
     work/       project cards, project sections, GitHub activity
+    reviews/    client review cards
     ui/         icons, page title, tool logos
   data/         all the text you will want to change
   lib/          GitHub, Spotify, SEO and share image helpers
@@ -33,6 +34,7 @@ scripts/        connects your Spotify account
 ## Change something
 
 - Projects: `src/data/projects.ts`
+- Reviews: `src/data/reviews.ts`
 - Tools: `src/data/tools.ts`
 - Links, email, résumé: `src/data/site.ts`
 
@@ -41,6 +43,22 @@ scripts/        connects your Spotify account
 1. Add it to `src/data/projects.ts`.
 2. Put its picture in `public/images/projects` as `.webp`.
 3. Put a `.jpg` copy named after its slug in `src/assets/og`, for the share image.
+
+## Add a review
+
+Add it to the `reviews` list in `src/data/reviews.ts`:
+
+```ts
+{
+  project: "tendero",
+  quote: "The client's own words.",
+  name: "Their name",
+  role: "Their role",
+},
+```
+
+Real reviews replace the sample cards by themselves.
+To hide the page until then, set `showSamples` to `false` in the same file.
 
 ## Now playing
 
