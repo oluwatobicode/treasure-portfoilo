@@ -1,24 +1,33 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Must match the Worker's name in the Cloudflare dashboard
-  "name": "treasure-portfoilo",
+  "name": "treasure-portfolio",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "services": [
     // Lets the site call itself. The service must match "name" above
-    { "binding": "WORKER_SELF_REFERENCE", "service": "treasure-portfoilo" }
+    { "binding": "WORKER_SELF_REFERENCE", "service": "treasure-portfolio" },
+  ],
+  // Next.js image optimization
+  "images": { "binding": "IMAGES" },
+  // Stores cached pages between revalidations
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "treasure-portfolio-opennext-cache",
+    },
   ],
   "routes": [
     { "pattern": "treasureodetokun.xyz", "custom_domain": true },
-    { "pattern": "www.treasureodetokun.xyz", "custom_domain": true }
+    { "pattern": "www.treasureodetokun.xyz", "custom_domain": true },
   ],
   // The Spotify keys live in the Cloudflare dashboard, never in this file.
   // This keeps a deploy from wiping them
   "keep_vars": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
 }
