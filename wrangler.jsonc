@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard
+  "name": "treasure-portfoilo",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Lets the site call itself. The service must match "name" above
+    { "binding": "WORKER_SELF_REFERENCE", "service": "treasure-portfoilo" }
+  ],
+  "routes": [
+    { "pattern": "treasureodetokun.xyz", "custom_domain": true },
+    { "pattern": "www.treasureodetokun.xyz", "custom_domain": true }
+  ],
+  // The Spotify keys live in the Cloudflare dashboard, never in this file.
+  // This keeps a deploy from wiping them
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

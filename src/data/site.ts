@@ -1,12 +1,11 @@
 import { visibleReviews } from "./reviews";
 
-// Vercel fills in its own address, and it follows your domain once you add one
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Where the site lives. Set NEXT_PUBLIC_SITE_URL to build it for another address
+const liveUrl = "https://treasureodetokun.xyz";
 
-// Set NEXT_PUBLIC_SITE_URL only if you host the site somewhere else
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
+  (process.env.NODE_ENV === "production" ? liveUrl : "http://localhost:3000");
 
 export const site = {
   name: "Treasure Odetokun",
