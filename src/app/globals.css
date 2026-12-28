@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #f4f3f1;
+  --ink: #121110;
+  --ink-soft: #5f5a54;
+  --ink-faint: #77716a;
+  --rule: #e6e4e1;
+  --rust: #c63d17;
+  --glass: rgb(255 255 255 / 0.45);
+  --glass-edge: rgb(18 17 16 / 0.12);
+  --glass-shine: rgb(255 255 255 / 0.8);
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #121110;
+  --surface: #1e1c1a;
+  --ink: #f3f0e9;
+  --ink-soft: #b0aaa0;
+  --ink-faint: #8a857c;
+  --rule: #2a2724;
+  --rust: #f2552c;
+  --glass: rgb(61 56 53 / 0.42);
+  --glass-edge: rgb(255 255 255 / 0.2);
+  --glass-shine: rgb(255 255 255 / 0.35);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rust: var(--rust);
+  --font-sans: var(--font-geist-sans);
+  --font-script: var(--font-script);
+  --font-greetings: var(--font-greetings), var(--font-geist-sans);
+}
+
+@theme {
+  --animate-disc: disc 2.8s linear infinite;
+  --animate-write: write 1800ms cubic-bezier(0.45, 0, 0.55, 1) backwards;
+  --animate-write-slow: write 2800ms cubic-bezier(0.45, 0, 0.55, 1) backwards;
+  --animate-rise: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes disc {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* The negative numbers leave room for the long tails of the letters */
+  @keyframes write {
+    from {
+      clip-path: inset(-50% 115% -50% -15%);
+    }
+    to {
+      clip-path: inset(-50% -15% -50% -15%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-geist-sans), sans-serif;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--rust);
+    color: var(--page);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 3px;
+  }
+}
+
+/* Frosted glass, like iOS */
+@utility glass {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent 55%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 6px 20px rgb(20 13 8 / 0.12),
+    inset 0 1.5px 1.5px var(--glass-shine);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+/* Pointing at one card greys out the others */
+@utility spotlight {
+  article {
+    transition:
+      filter 400ms ease,
+      opacity 400ms ease;
+  }
+
+  @media (hover: hover) {
+    &:has(article:hover) article:not(:hover) {
+      filter: grayscale(1);
+      opacity: 0.35;
+    }
+  }
+
+  &:has(article :focus-visible) article:not(:focus-within, :hover) {
+    filter: grayscale(1);
+    opacity: 0.35;
+  }
+}
+
+/* Links inside text */
+@utility text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rust);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: color 150ms;
+
+  &:hover {
+    color: var(--rust);
+  }
+}
+
+/* Keep the handwriting hidden until the intro ends, then write it */
+html[data-intro="play"] :is(.animate-write, .animate-write-slow) {
+  animation: wait-for-intro 8s;
+}
+
+@keyframes wait-for-intro {
+  from,
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* Hide the intro once it has played, or when scripts are off */
+html[data-intro="done"] [data-preloader] {
+  display: none;
+}
+
+/* Safety net: never leave the intro covering the page */
+[data-preloader] {
+  animation: hide-intro 0s 8s forwards;
+}
+
+@keyframes hide-intro {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (scripting: none) {
+  [data-preloader] {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
