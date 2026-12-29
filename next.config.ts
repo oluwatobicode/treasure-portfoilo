@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
   // Keep links from the old portfolio working
   async redirects() {
     return [
+      // Send the www address to the main one, so search engines see one site
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.treasureodetokun.xyz" }],
+        destination: "https://treasureodetokun.xyz/:path*",
+        permanent: true,
+      },
       { source: "/work/saintvalor", destination: "/work/saint-valor", permanent: true },
       { source: "/work/:slug(afritailor|crystal|hyssopus)", destination: "/work", permanent: false },
       { source: "/writing/:path*", destination: "/", permanent: false },

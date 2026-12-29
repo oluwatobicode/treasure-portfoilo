@@ -1,5 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/layout/Footer";
@@ -38,8 +36,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <SocialsPill />
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );
