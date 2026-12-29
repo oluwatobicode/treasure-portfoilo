@@ -10,7 +10,7 @@ export interface Review {
 export const reviews: Review[] = [];
 
 // Set this to false to hide the Reviews page until real reviews arrive
-const showSamples = true;
+const showSamples = false;
 
 const samples: Review[] = ["tendero", "atlinix", "saint-valor"].map((project) => ({
   project,
