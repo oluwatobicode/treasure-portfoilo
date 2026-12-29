@@ -1,5 +1,6 @@
 import {
   siAmazonwebservices,
+  siClaude,
   siCloudflare,
   siDocker,
   siExpo,
@@ -64,15 +65,17 @@ export const tools = {
   reactQuery: tool("React Query", siReactquery),
   redux: tool("Redux", siRedux),
   figma: tool("Figma", siFigma),
+  claude: tool("Claude", siClaude),
 };
 
 const t = tools;
 
 export const toolGroups = [
+  { name: "Design", tools: [t.figma, t.claude] },
   { name: "Interface", tools: [t.react, t.next, t.typescript, t.javascript, t.tailwind, t.framer] },
   { name: "Mobile", tools: [t.reactNative, t.expo] },
   { name: "Services", tools: [t.node, t.nest, t.express, t.socket] },
   { name: "Data", tools: [t.postgres, t.mongo, t.prisma, t.supabase, t.redis] },
   { name: "Cloud", tools: [t.aws, t.docker, t.cloudflare, t.railway] },
-  { name: "Tooling", tools: [t.vite, t.reactQuery, t.redux, t.figma] },
+  { name: "Tooling", tools: [t.vite, t.reactQuery, t.redux] },
 ];
