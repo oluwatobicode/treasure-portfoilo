@@ -27,7 +27,7 @@ export const personData = {
   name: site.name,
   url: SITE_URL,
   image: `${SITE_URL}/images/treasure.jpg`,
-  jobTitle: "Full-Stack Engineer",
+  jobTitle: "Product Engineer",
   description: site.description,
   sameAs: profiles,
 };

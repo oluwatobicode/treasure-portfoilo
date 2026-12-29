@@ -27,7 +27,7 @@ export function Hero() {
         className="mt-1 space-y-4 text-lg leading-[1.6] text-ink-soft sm:mt-4 sm:space-y-6.5 sm:text-[1.4375rem] sm:leading-[1.65]"
       >
         <p>
-          I&apos;m a full-stack engineer who loves solving problems. I build web platforms like{" "}
+          I&apos;m a product engineer who loves solving problems. I build web platforms like{" "}
           <ProjectLink slug="tendero">Tendero</ProjectLink> and{" "}
           <ProjectLink slug="atlinix">Atlinix</ProjectLink>, developer tools like{" "}
           <ProjectLink slug="warden">Warden</ProjectLink> and{" "}
@@ -35,8 +35,8 @@ export function Hero() {
           <ProjectLink slug="lamba">Lamba</ProjectLink>.
         </p>
         <p>
-          I design with Figma and Claude, then build the whole thing: the screens, the services
-          behind them and the servers they run on.
+          I start with the problem, design with Figma and Claude, then build the whole thing: the
+          screens, the services behind them and the servers they run on.
         </p>
         <p>
           If you have an idea, or just want to say hi,{" "}

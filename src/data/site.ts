@@ -9,9 +9,9 @@ export const SITE_URL =
 
 export const site = {
   name: "Treasure Odetokun",
-  title: "Treasure Odetokun, Full-Stack Engineer",
+  title: "Treasure Odetokun, Product Engineer",
   description:
-    "Treasure Odetokun is a full-stack engineer who designs and builds web platforms, developer tools and mobile apps.",
+    "Treasure Odetokun is a product engineer who designs, builds and ships web platforms, developer tools and mobile apps.",
   email: "odetokuntreasure6@gmail.com",
   timeZone: "Africa/Lagos",
   githubUsername: "oluwatobicode",

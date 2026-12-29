@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMeta({
   path: "/resume",
   title: "Résumé",
   description:
-    "The short version of Treasure Odetokun's work as a full-stack engineer, one click away.",
+    "The short version of Treasure Odetokun's work as a product engineer, one click away.",
 });
 
 export default function ResumePage() {

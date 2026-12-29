@@ -8,7 +8,7 @@ export const contentType = ogContentType;
 export default function Image() {
   return createOgImage({
     title: site.name,
-    text: "Full-stack engineer. Web platforms, developer tools and mobile apps.",
+    text: "Product engineer. Web platforms, developer tools and mobile apps.",
     handwritten: true,
     photo: "treasure",
   });
